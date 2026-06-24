@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>松鶴延年</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #efe4da;
+            --text: #472b22;
+            --muted: #6f4335;
+            --frame-dark: #3b231b;
+            --radius: 28px;
+            --max-width: 980px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+            line-height: 1.9;
+            letter-spacing: 0.01em;
+        }
+
+        .page {
+            width: min(100%, calc(var(--max-width) + 48px));
+            margin: 0 auto;
+            padding: 32px 24px 56px;
+        }
+
+        .hero {
+            display: grid;
+            gap: 28px;
+            justify-items: center;
+            text-align: center;
+        }
+
+        .painting-frame {
+            display: inline-block;
+            padding: 28px;
+            background-color: #fffcf8;
+            border: 15px solid var(--frame-dark);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+                inset 0 8px 16px rgba(0, 0, 0, 0.08),
+                0 32px 60px rgba(30, 20, 18, 0.22);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .painting-frame:hover {
+            transform: translateY(-8px);
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+                inset 0 8px 20px rgba(0, 0, 0, 0.11),
+                0 40px 72px rgba(30, 20, 18, 0.28);
+        }
+
+        .hero img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-title {
+            margin: 0;
+            font-family: "PMingLiU", "MingLiU", "Songti SC", serif;
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            letter-spacing: 0.18em;
+            font-weight: 700;
+            color: #5a271f;
+        }
+
+        .hero-subtitle {
+            margin: 0;
+            font-size: 1.05rem;
+            color: #7c553b;
+        }
+
+        .info-panel {
+            margin-top: 38px;
+            padding: 28px 32px;
+            border-radius: var(--radius);
+            background: rgba(240, 233, 227, 0.96);
+            box-shadow: 0 18px 36px rgba(30, 20, 18, 0.1);
+        }
+
+        .info-panel h2,
+        .analysis h2,
+        .summary h2 {
+            margin: 0 0 18px;
+            font-size: clamp(1.55rem, 2.7vw, 1.9rem);
+            letter-spacing: 0.08em;
+            color: #5a2d22;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #3d3027;
+        }
+
+        .info-table td {
+            padding: 14px 0;
+            vertical-align: top;
+            border: none;
+        }
+
+        .info-table td:first-child {
+            width: 38%;
+            font-weight: 700;
+            color: #5b4d40;
+        }
+
+        .info-table td:last-child {
+            color: #4c3f35;
+        }
+
+        .analysis {
+            margin-top: 36px;
+            display: grid;
+            gap: 30px;
+        }
+
+        .analysis-block {
+            padding: 28px 28px 24px;
+            border-radius: var(--radius);
+            background: rgba(240, 233, 227, 0.96);
+            box-shadow: 0 18px 35px rgba(30, 20, 18, 0.08);
+        }
+
+        .analysis-block .tag {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: #4d2015;
+            color: rgba(240, 233, 227, 0.96);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .analysis-block p {
+            margin: 0 0 18px;
+            color: #3f3430;
+            text-align: justify;
+            text-indent: 1.5em;
+        }
+
+        .analysis-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary {
+            margin-top: 36px;
+            padding: 28px 32px;
+            border-radius: var(--radius);
+            background: rgba(242, 234, 228, 0.96);
+            border-left: 6px solid #9f5e4a;
+        }
+
+        blockquote {
+            margin: 0;
+            color: #3f3330;
+            font-size: 1.05rem;
+            line-height: 1.95;
+        }
+
+        blockquote p {
+            margin: 0;
+            text-indent: 1.5em;
+        }
+
+        @media (max-width: 720px) {
+            .page {
+                padding: 24px 18px 42px;
+            }
+
+            .hero img {
+                border-radius: 22px;
+            }
+
+            .info-panel,
+            .analysis-block,
+            .summary {
+                padding: 24px 20px;
+            }
+
+            .hero-title {
+                font-size: 2.4rem;
+            }
+
+            .info-table td {
+                display: block;
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            .info-table td:first-child {
+                padding-bottom: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <section class="hero">
+            <div class="painting-frame">
+                <img src="松鶴延年.png" alt="松鶴延年 繪畫作品展示圖">
+            </div>
+            <div>
+                <h1 class="hero-title">松鶴延年</h1>
+                <p class="hero-subtitle">作者：夏荊山 / 絹本水墨設色</p>
+            </div>
+        </section>
+
+        <section class="info-panel" aria-labelledby="info-heading">
+            <h2 id="info-heading">作品資訊</h2>
+            <table class="info-table">
+                <tr>
+                    <td>作品名：</td>
+                    <td>松鶴延年</td>
+                </tr>
+                <tr>
+                    <td>物件類型：</td>
+                    <td>繪畫</td>
+                </tr>
+                <tr>
+                    <td>作者：</td>
+                    <td>夏荊山</td>
+                </tr>
+                <tr>
+                    <td>媒體形式：</td>
+                    <td>絹本</td>
+                </tr>
+                <tr>
+                    <td>尺寸(cm)：</td>
+                    <td>116 x 69</td>
+                </tr>
+                <tr>
+                    <td>創作年代：</td>
+                    <td>2009</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="analysis" aria-labelledby="analysis-heading">
+            <h2 id="analysis-heading">深度解析</h2>
+
+                <article class="analysis-block" aria-labelledby="symbolism-label">
+                <span id="symbolism-label" class="tag">寓意</span>
+                <p>內文提到，松樹耐嚴寒、長青不朽，被視為百木之長。還形容鶴的鳴叫高亢響亮，被道家引入仙界，視為出世、高潔的象徵。而畫中盤根錯節、屹立不搖的松樹，正是整幅畫的骨幹。「松鶴延年」在中華文化中，是最為人熟知且帶有長壽、高潔吉祥寓意的題材。</p>
+            </article>
+
+            <article class="analysis-block" aria-labelledby="brushwork-label">
+                <span id="brushwork-label" class="tag">筆法</span>
+                <p>畫作以水墨設色為主，沒有浮誇的濃墨重彩，而是呈現出一種寧靜淡雅、天人合一的和諧之境。</p>
+            </article>
+
+            <article class="analysis-block" aria-labelledby="philosophy-label">
+                <span id="philosophy-label" class="tag">哲理與態度體現</span>
+                <p>這株在嚴寒中的松樹，完美頭射了夏老師「不動如山」的人生態度。他的一生經歷了多次的環境變遷與中西文化的衝擊，但他如同耐寒的老松一樣，始終終於自己的信仰與傳統文化精神。</p>
+                <p>鶴的「出世」與「高潔」，呼應了夏老師對於「神性超越」的深信。他認為面對俗世的煩躁與苦痛，心靈必須尋求超越。畫中仙鶴與長松相伴，夏老師想藉此傳達當我們能與自然產生交感共鳴，並放下中執念，便能體會到真正的精神享受與解脫。</p>
+                <p>夏老師運用了常民百姓最喜愛且最能引起共鳴的吉祥圖案。而這正是他實踐「藝術、宗教與生活互為主體」與「真、善、美」的證明。並透過畫作傳遞安穩、期盼、撫慰現代人焦慮與長壽安康祝福的「入世關懷」。</p>
+                <p>筆觸的控制與圖畫得生動，畫家需具極度平和且純熟的功力，而這正是夏老師「知行合一」的踏實修行成果。老師晚年創造這幅畫是為實現「利他」的目標，期盼觀者在觀看中能獲得精神上的純淨與安寧。</p>
+            </article>
+        </section>
+
+        <section class="summary" aria-labelledby="summary-heading">
+            <h2 id="summary-heading">簡言</h2>
+            <blockquote>
+                <p>在《松鶴延年》的水墨交融中，我們看見了夏老師那如松一般堅定的修為，以及如鶴一般超脫的心境。他用這幅畫，為世人留下了一份超越時間且最澄澈的長壽之祝。</p>
+            </blockquote>
+        </section>
+    </main>
+</body>
+</html>
